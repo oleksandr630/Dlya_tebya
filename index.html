@@ -1412,5 +1412,130 @@ renderSideCats();
 paintStatus();
 setInterval(paintStatus, 60000);
 </script>
+  <!-- La Famiglia: scroll-ефекти. Вставити весь блок в index.html перед </body> -->
+<style>
+.lf-progress{position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.chip.is-spy{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#E3EEE8;color:var(--green)}
+.btn,.chip,.side-list button,.bar a,.fav-btn,.dv-back,.dv-close,.sim-card,.dish,.plate-dish{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active,.chip:active,.side-list button:active,.fav-btn:active,.dv-back:active,.dv-close:active,.sim-card:active{scale:.95;filter:brightness(.94)}
+.bar a:active{scale:.92;background:var(--bg3);color:var(--ink)}
+.bar a.bar-call:active{background:var(--accent);color:#fff;filter:brightness(.9)}
+.dish:active{scale:.99}
+.plate:active .plate-dish{scale:.96}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn,.chip,.side-list button,.bar a,.fav-btn,.dv-back,.dv-close,.sim-card{transition:scale .12s,filter .2s,transform .2s,background-color .2s,color .2s}
+
+  /* hero */
+  .hero .wrap{opacity:calc(1 - var(--hp,0)*.65);transform:translate3d(0,calc(var(--hp,0)*32px),0) scale(calc(1 - var(--hp,0)*.06))}
+  .hero .wrap>*{animation:lfUp .7s cubic-bezier(.2,.7,.3,1) backwards}
+  .hero .wrap>:nth-child(2){animation-delay:.08s}
+  .hero .wrap>:nth-child(3){animation-delay:.16s}
+  .hero .wrap>:nth-child(4){animation-delay:.24s}
+  .hero .wrap>:nth-child(5){animation-delay:.32s}
+  @keyframes lfUp{from{opacity:0;translate:0 18px}}
+
+  /* тарілки: transform на картці, rotate на тарілці (hover лишається) */
+  #top-grid .plate{--dx:-9px;--dy:12px;--rot:-4deg;transform:translate3d(calc(var(--t,0)*var(--dx)),calc(var(--t,0)*var(--dy)),0)}
+  #top-grid .plate:nth-child(even){--dx:8px;--dy:-14px;--rot:5deg}
+  #top-grid .plate:nth-child(3n){--dx:11px;--dy:8px;--rot:3deg}
+  #top-grid .plate:nth-child(4n){--dx:-7px;--dy:-10px;--rot:-5deg}
+  #top-grid .plate-dish{rotate:calc(var(--t,0)*var(--rot));transition:transform .32s cubic-bezier(.2,.7,.3,1),box-shadow .32s,scale .12s}
+
+  /* поява карток меню */
+  .dish{transition:opacity .5s,translate .5s,scale .12s,transform .2s,box-shadow .2s,border-color .2s}
+  .dish.lf-wait{opacity:0;translate:0 20px}
+
+  /* фото на повному екрані */
+  .dv-photo img{transform:translate3d(0,var(--py,0px),0) scale(1.1);animation:lfZoom .9s cubic-bezier(.2,.7,.3,1) backwards}
+  @keyframes lfZoom{from{scale:1.08}}
+}
+@media (max-width:820px) and (prefers-reduced-motion:no-preference){
+  /* на телефоні лише легкий горизонтальний зсув, щоб рядки не налазили */
+  #top-grid .plate{transform:translate3d(calc(var(--t,0)*var(--dx)*.5),0,0)}
+}
+</style>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const hero = $("top"), grid = $("top-grid"), menu = $("menu"), list = $("menu-list"),
+        chips = $("chips"), view = $("dishview"), photo = $("dv-photo"), img = $("dv-img");
+  const bar = document.createElement("span");
+  bar.className = "lf-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.querySelector(".hdr").append(bar);
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let queued = false, spied = null;
+
+  /* ScrollSpy лише для «Усе меню»; фільтри та обране працюють як раніше */
+  function spy(){
+    let id = null;
+    if (current === "all") {
+      const cats = menuData.filter(c => c.items.length);
+      list.querySelectorAll(".menu-group").forEach((g, i) => {
+        const r = g.getBoundingClientRect();
+        if (r.top <= innerHeight * .45 && r.bottom > innerHeight * .2) id = cats[i].id;
+      });
+      const mood = id || "all";
+      if (menu.dataset.mood !== mood) menu.dataset.mood = mood;
+    }
+    chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("is-spy", c.dataset.id === id));
+    if (id !== spied) {
+      spied = id;
+      const c = chips.querySelector(".is-spy");
+      if (c) chips.scrollTo({left: c.offsetLeft - chips.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2, behavior: "smooth"});
+    }
+  }
+
+  function frame(){
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? clamp(scrollY / max) : 0) + ")";
+    hero.style.setProperty("--hp", clamp(scrollY / hero.offsetHeight).toFixed(3));
+    const r = grid.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
+      grid.style.setProperty("--t", ((p - .5) * 2).toFixed(3));
+    }
+    spy();
+  }
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", request, {passive: true});
+  addEventListener("resize", request, {passive: true});
+
+  /* картка з’являється один раз, навіть після перемальовування списку */
+  const seen = new Set();
+  const io = "IntersectionObserver" in window && new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      seen.add(e.target.dataset.id);
+      e.target.classList.remove("lf-wait");
+      io.unobserve(e.target);
+    });
+  }, {rootMargin: "0px 0px -6% 0px"});
+  function watch(){
+    if (io) {
+      io.disconnect();
+      list.querySelectorAll(".dish").forEach(d => {
+        if (seen.has(d.dataset.id)) return;
+        d.classList.add("lf-wait");
+        io.observe(d);
+      });
+    }
+    request();
+  }
+  new MutationObserver(watch).observe(list, {childList: true});
+
+  view.addEventListener("scroll", () => requestAnimationFrame(() => {
+    const y = Math.min(view.scrollTop * .12, photo.offsetHeight * .045);
+    img.style.setProperty("--py", y.toFixed(1) + "px");
+  }), {passive: true});
+  new MutationObserver(() => img.style.setProperty("--py", "0px")).observe(img, {attributes: true, attributeFilter: ["src"]});
+
+  /* без цього iOS не показує :active */
+  document.addEventListener("touchstart", () => {}, {passive: true});
+  watch();
+})();
+</script>
 </body>
 </html>
