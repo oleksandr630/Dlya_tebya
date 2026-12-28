@@ -58,6 +58,7 @@ body{
   margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Helvetica Neue",sans-serif;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
 a{color:var(--accent)}
@@ -101,23 +102,45 @@ img{max-width:100%;display:block}
 .btn--small{padding:9px 16px;font-size:14px}
 .btn--block{width:100%}
 
-/* ---------- hero ---------- */
+/* ---------- hero з параллаксом ---------- */
 .hero{
-  position:relative;padding:64px 0 56px;border-bottom:1px solid var(--line);overflow:hidden;
-  background:
-    radial-gradient(120% 90% at 88% 6%, rgba(184,72,44,.18), transparent 60%),
-    radial-gradient(95% 80% at 4% 94%, rgba(31,77,58,.16), transparent 60%),
-    var(--bg2);
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:96px 0 76px;border-bottom:1px solid rgba(0,0,0,.12);
+  background:#17110A;
 }
+.hero-bg{
+  position:absolute;top:-14%;left:0;width:100%;height:128%;
+  background-image:url("e0617c8c-7521-41c2-8e1f-4acfc570d22a.webp");
+  background-size:cover;background-position:center 42%;background-repeat:no-repeat;
+  background-color:#17110A;
+  transform:translate3d(0,0,0);
+  will-change:transform;
+  z-index:-2;
+}
+.hero-scrim{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(16,10,4,.70) 0%, rgba(16,10,4,.44) 36%, rgba(16,10,4,.80) 100%),
+    radial-gradient(98% 78% at 14% 26%, rgba(18,11,4,.68), rgba(18,11,4,0) 68%),
+    radial-gradient(72% 62% at 96% 92%, rgba(184,72,44,.24), rgba(184,72,44,0) 72%);
+}
+.hero .wrap{position:relative;z-index:1}
 .eyebrow{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.hero h1{margin:0;font-size:clamp(48px,9vw,92px);line-height:.94}
+.hero .eyebrow{color:#E7A97E}
+.hero h1{margin:0;font-size:clamp(48px,9vw,92px);line-height:.94;color:#FBF7F0;
+  text-shadow:0 12px 36px rgba(0,0,0,.50)}
 .lead{margin:18px 0 26px;max-width:42ch;font-size:clamp(17px,2.2vw,20px);color:var(--body)}
+.hero .lead{color:#EFE6D8;text-shadow:0 4px 20px rgba(0,0,0,.45)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.hero .btn--ghost{color:#FBF7F0;border-color:rgba(251,247,240,.72);background:rgba(255,255,255,.07);box-shadow:none}
+.hero .btn--ghost:hover{background:#FBF7F0;color:#1B1A17;filter:none;border-color:#FBF7F0}
 .hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:34px 0 0;padding:0;
-  font-size:14.5px;color:var(--muted)}
+  font-size:14.5px;color:#D9CCB7;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.hero-facts a{color:#FBF7F0;text-decoration-color:rgba(251,247,240,.55)}
 .status{display:inline-flex;align-items:center;gap:7px;font-weight:500}
 .dot{width:8px;height:8px;border-radius:50%;background:#9A8F7E}
-.dot.on{background:#37A869;box-shadow:0 0 0 4px rgba(55,168,105,.18)}
+.dot.on{background:#37A869;box-shadow:0 0 0 4px rgba(55,168,105,.20)}
 
 /* ---------- секції ---------- */
 .section{padding:66px 0}
@@ -133,54 +156,30 @@ img{max-width:100%;display:block}
   border-radius:30px;
   overflow:hidden;
   isolation:isolate;
-  background-color:#E6D7BE;
-  background-image:
-    /* верхнє мʼяке світло */
-    radial-gradient(120% 78% at 50% -12%, rgba(255,252,244,.88), rgba(255,252,244,0) 58%),
-    /* тепла виньєтка по кутах */
-    radial-gradient(78% 66% at 0% 0%, rgba(124,88,44,.24), rgba(124,88,44,0) 62%),
-    radial-gradient(78% 66% at 100% 0%, rgba(124,88,44,.24), rgba(124,88,44,0) 62%),
-    radial-gradient(88% 74% at 0% 100%, rgba(92,62,26,.32), rgba(92,62,26,0) 66%),
-    radial-gradient(88% 74% at 100% 100%, rgba(92,62,26,.32), rgba(92,62,26,0) 66%),
-    /* драпірування тканини */
-    repeating-linear-gradient(102deg,
-      rgba(255,255,255,0) 0 40px,
-      rgba(255,255,255,.26) 66px,
-      rgba(255,255,255,0) 92px,
-      rgba(122,88,42,.13) 124px,
-      rgba(255,255,255,0) 158px),
-    /* льняне переплетення */
-    repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1.5px, rgba(255,255,255,0) 1.5px 4px),
-    repeating-linear-gradient(0deg, rgba(104,78,40,.09) 0 1.5px, rgba(104,78,40,0) 1.5px 4px),
-    linear-gradient(180deg,#EFE3CE 0%, #E6D7BE 42%, #DBC8AA 100%);
+  background-color:#2A1A0C;
+  background-image:url("11e8a4b2-3944-492e-a460-5ecc15f43bd9.webp");
+  background-size:cover;background-position:center;background-repeat:no-repeat;
   box-shadow:
-    inset 0 0 96px rgba(122,86,40,.26),
-    inset 0 3px 0 rgba(255,255,255,.62),
-    inset 0 -22px 38px rgba(104,72,32,.16),
-    0 24px 50px rgba(70,48,18,.22),
-    0 2px 0 rgba(255,255,255,.5);
+    inset 0 0 120px rgba(28,14,4,.42),
+    inset 0 2px 0 rgba(255,255,255,.32),
+    inset 0 -26px 44px rgba(24,12,2,.28),
+    0 26px 56px rgba(40,24,8,.34);
 }
-/* глибокі складки та приглушене світло */
+/* виньетка + верхнє світло */
 .tablecloth::before{
-  content:"";
-  position:absolute;inset:-8%;z-index:0;
-  pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(58% 46% at 12% 80%, rgba(110,76,32,.20), rgba(110,76,32,0) 70%),
-    radial-gradient(58% 46% at 88% 80%, rgba(110,76,32,.20), rgba(110,76,32,0) 70%),
-    repeating-linear-gradient(115deg,
-      rgba(255,255,255,0) 0 58px,
-      rgba(255,255,255,.15) 88px,
-      rgba(255,255,255,0) 118px);
-  opacity:.9;
+    radial-gradient(120% 96% at 50% -4%, rgba(255,247,230,.26), rgba(255,247,230,0) 58%),
+    radial-gradient(78% 78% at 0% 0%, rgba(26,13,2,.44), rgba(26,13,2,0) 62%),
+    radial-gradient(78% 78% at 100% 0%, rgba(26,13,2,.44), rgba(26,13,2,0) 62%),
+    radial-gradient(90% 82% at 0% 100%, rgba(20,10,2,.54), rgba(20,10,2,0) 66%),
+    radial-gradient(90% 82% at 100% 100%, rgba(20,10,2,.54), rgba(20,10,2,0) 66%);
 }
 /* декоративна строчка по краю скатертини */
 .tablecloth::after{
-  content:"";
-  position:absolute;inset:14px;z-index:0;
+  content:"";position:absolute;inset:14px;z-index:0;pointer-events:none;
   border-radius:22px;
-  border:1px dashed rgba(138,108,66,.42);
-  pointer-events:none;
+  border:1px dashed rgba(255,240,210,.36);
 }
 
 .plates{
@@ -208,36 +207,42 @@ img{max-width:100%;display:block}
   display:flex;flex-direction:column;align-items:center;gap:8px;
   font:inherit;color:#2B2114;text-align:center;cursor:pointer;
   border-radius:18px;
-  transition:transform .22s ease;
   animation:pop .5s both;
 }
 @keyframes pop{from{opacity:0;translate:0 12px}to{opacity:1;translate:none}}
-.plate:hover{transform:translateY(-5px)}
-.plate:active{transform:translateY(-1px)}
 
 .plate-dish{
   position:relative;
   width:100%;max-width:132px;aspect-ratio:1;
   padding:7px;border-radius:50%;
-  background:radial-gradient(circle at 32% 26%,#ffffff,#f4eee3 55%,#dcd1bd);
+  background:radial-gradient(circle at 32% 26%,#ffffff,#f6f1e7 55%,#ddd2be);
   box-shadow:
-    0 12px 22px rgba(70,45,15,.30),
-    0 0 0 1px rgba(160,130,90,.35);
-  transition:box-shadow .22s ease;
+    0 2px 4px rgba(20,10,2,.36),
+    0 10px 18px rgba(20,10,2,.34),
+    0 24px 38px rgba(20,10,2,.28),
+    inset 0 0 0 1px rgba(255,255,255,.42);
+  transition:transform .32s cubic-bezier(.2,.7,.3,1), box-shadow .32s ease;
+  transform:translate3d(0,0,0);
 }
-.plate:hover .plate-dish{
-  box-shadow:0 18px 28px rgba(70,45,15,.38), 0 0 0 1px rgba(160,130,90,.45);
+.plate:hover .plate-dish,
+.plate:focus-visible .plate-dish{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:
+    0 4px 8px rgba(20,10,2,.34),
+    0 18px 26px rgba(20,10,2,.34),
+    0 36px 54px rgba(20,10,2,.30),
+    inset 0 0 0 1px rgba(255,255,255,.5);
 }
 .plate-photo{
   display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;
   background:#EFE6D7;
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.07), inset 0 8px 16px rgba(120,90,50,.10);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 8px 16px rgba(120,90,50,.12);
 }
 .plate-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .plate-empty{display:none}
 .plate-photo.is-empty{
-  background:radial-gradient(circle at 32% 26%,#ffffff,#f3ece0 55%,#e0d5c1);
-  box-shadow:inset 0 0 0 1px rgba(160,130,90,.40), inset 0 8px 18px rgba(120,90,50,.12);
+  background:radial-gradient(circle at 32% 26%,#ffffff,#f4ede1 55%,#e0d5c1);
+  box-shadow:inset 0 0 0 1px rgba(160,130,90,.42), inset 0 8px 18px rgba(120,90,50,.12);
   display:grid;place-items:center;
 }
 .plate-photo.is-empty img{display:none}
@@ -251,14 +256,14 @@ img{max-width:100%;display:block}
   width:30px;height:30px;border-radius:50%;
   background:var(--green);color:#FBF7F0;
   font:600 12px/30px Georgia,serif;text-align:center;
-  box-shadow:0 5px 12px rgba(0,0,0,.22);
+  box-shadow:0 5px 12px rgba(0,0,0,.26);
 }
 .plate-name{
   max-width:168px;
   font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.22;
-  color:#2B2114;
+  color:#FFF8EC;text-shadow:0 2px 8px rgba(0,0,0,.55);
 }
-.plate-price{font-size:14px;font-weight:700;color:var(--accent)}
+.plate-price{font-size:14px;font-weight:700;color:#FFD9A8;text-shadow:0 2px 8px rgba(0,0,0,.55)}
 .plate-note{
   margin-top:-4px;padding:2px 9px;border-radius:999px;
   background:#FDF0DC;color:#8A5A12;font-size:11.5px;letter-spacing:.04em;
@@ -272,97 +277,127 @@ img{max-width:100%;display:block}
   .plate{
     flex-direction:row;align-items:center;gap:14px;
     text-align:left;padding:9px 12px;
-    background:rgba(255,255,255,.55);
-    box-shadow:0 6px 16px rgba(90,64,26,.12);
+    background:rgba(255,253,247,.90);
+    backdrop-filter:blur(6px);
+    box-shadow:0 8px 20px rgba(20,10,2,.28);
   }
   .plate:nth-child(even){margin-left:22px}
-  .plate:hover{transform:none}
+  .plate:hover .plate-dish,
+  .plate:focus-visible .plate-dish{transform:none}
   .plate-dish{width:84px;min-width:84px;max-width:84px;padding:5px}
   .plate-num{width:24px;height:24px;font-size:11px;line-height:24px;top:-2px;left:-2px}
-  .plate-name{max-width:none;font-size:15.5px;flex:1}
-  .plate-price{white-space:nowrap}
+  .plate-name{max-width:none;font-size:15.5px;flex:1;color:#2B2114;text-shadow:none}
+  .plate-price{white-space:nowrap;color:var(--accent);text-shadow:none}
   .plate-note{display:none}
 }
 
-/* ---------- атмосферні фото-розділи ---------- */
-.atmo{
-  position:relative;isolation:isolate;overflow:hidden;
-  padding:76px 0;text-align:center;color:#F6EFE2;
-  background-color:#241809;
-  background-image:
-    repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 3px, rgba(255,255,255,0) 3px 9px),
-    radial-gradient(110% 92% at 18% 0%, #6E4B20, transparent 62%),
-    radial-gradient(110% 92% at 86% 100%, #4A3216, transparent 60%),
-    linear-gradient(150deg,#3B2712,#1D1308);
+/* ---------- настрій розділу меню ---------- */
+#menu{
+  position:relative;isolation:isolate;overflow:visible;
+  padding:66px 0;
+  background:var(--bg2);
+  --mood-ink:#1B1A17;
+  --mood-sub:#7C7468;
+  --mood-accent:#B8482C;
+  --mood-bar:rgba(244,237,226,.94);
 }
-/* фото-фон (якщо файла немає — лишається градієнт) */
-.atmo::before{
-  content:"";position:absolute;inset:-4%;z-index:-2;
-  background-image:url("atmo-hall.jpg");
-  background-size:cover;background-position:center;
-  transform:scale(1.06);
-}
-.atmo::after{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:
-    linear-gradient(180deg, rgba(24,16,7,.66), rgba(24,16,7,.82)),
-    radial-gradient(90% 70% at 50% 50%, rgba(255,196,120,.14), rgba(255,196,120,0) 70%);
-}
-.atmo--kitchen{background-image:
-    repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 3px, rgba(255,255,255,0) 3px 9px),
-    radial-gradient(110% 92% at 86% 0%, #2F5A43, transparent 62%),
-    radial-gradient(110% 92% at 12% 100%, #22382C, transparent 60%),
-    linear-gradient(150deg,#1F3A2C,#101C15);
-}
-.atmo--kitchen::before{background-image:url("atmo-kitchen.jpg")}
-.atmo--kitchen::after{background:
-    linear-gradient(180deg, rgba(12,24,18,.64), rgba(12,24,18,.82)),
-    radial-gradient(90% 70% at 50% 50%, rgba(255,206,140,.12), rgba(255,206,140,0) 70%);
-}
-.atmo-inner{max-width:640px;margin:0 auto}
-.atmo-eyebrow{
-  margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
-  color:#E9B182;
-}
-.atmo h2{margin:0 0 10px;font-size:clamp(26px,4.4vw,38px);color:#FBF7F0;line-height:1.15}
-.atmo p{margin:0 auto 24px;max-width:52ch;font-size:clamp(15px,2vw,17px);color:#E6DBC8}
-.atmo .btn{box-shadow:0 12px 26px rgba(0,0,0,.28)}
-@media(max-width:820px){.atmo{padding:56px 0}}
+.mood-layers{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;border-radius:0}
+.mood-layer{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+
+.mood--all{background:
+  radial-gradient(90% 60% at 12% 0%, rgba(255,246,228,.92), rgba(255,246,228,0) 60%),
+  radial-gradient(82% 62% at 90% 100%, rgba(226,208,181,.78), rgba(226,208,181,0) 64%),
+  repeating-linear-gradient(94deg, rgba(150,120,70,.045) 0 2px, rgba(150,120,70,0) 2px 7px),
+  linear-gradient(180deg,#FBF7F0 0%,#F5EEE3 55%,#FBF7F0 100%);}
+
+.mood--fav{background:
+  radial-gradient(85% 60% at 14% 0%, rgba(255,238,200,.86), rgba(255,238,200,0) 60%),
+  radial-gradient(80% 60% at 92% 100%, rgba(214,190,150,.62), rgba(214,190,150,0) 64%),
+  repeating-linear-gradient(94deg, rgba(140,104,50,.05) 0 2px, rgba(140,104,50,0) 2px 7px),
+  linear-gradient(165deg,#FBF4E6 0%,#F1E6D2 55%,#FBF4E6 100%);}
+
+.mood--novorichne{background:
+  radial-gradient(88% 62% at 8% 0%, rgba(150,42,56,.78), rgba(150,42,56,0) 62%),
+  radial-gradient(82% 62% at 96% 100%, rgba(26,66,48,.86), rgba(26,66,48,0) 64%),
+  repeating-linear-gradient(94deg, rgba(255,255,255,.035) 0 2px, rgba(255,255,255,0) 2px 8px),
+  linear-gradient(165deg,#42151D 0%,#2A0F16 48%,#152219 100%);}
+
+.mood--mamini{background:
+  radial-gradient(88% 60% at 10% 0%, rgba(255,241,214,.88), rgba(255,241,214,0) 60%),
+  radial-gradient(82% 60% at 94% 100%, rgba(184,140,84,.58), rgba(184,140,84,0) 64%),
+  repeating-linear-gradient(94deg, rgba(120,88,44,.065) 0 2px, rgba(120,88,44,0) 2px 7px),
+  linear-gradient(165deg,#E9DAC0 0%,#DEC9A6 52%,#E8D9BF 100%);}
+
+.mood--osnovne{background:
+  radial-gradient(88% 60% at 88% 0%, rgba(255,214,150,.58), rgba(255,214,150,0) 60%),
+  radial-gradient(82% 60% at 8% 100%, rgba(226,196,150,.52), rgba(226,196,150,0) 64%),
+  repeating-linear-gradient(94deg, rgba(140,100,50,.05) 0 2px, rgba(140,100,50,0) 2px 7px),
+  linear-gradient(165deg,#FBF1DE 0%,#F3E4C8 55%,#FBF1DE 100%);}
+
+.mood--asia{background:
+  radial-gradient(88% 60% at 92% 0%, rgba(86,106,118,.72), rgba(86,106,118,0) 62%),
+  radial-gradient(82% 60% at 6% 100%, rgba(48,66,72,.88), rgba(48,66,72,0) 64%),
+  repeating-linear-gradient(94deg, rgba(255,255,255,.03) 0 2px, rgba(255,255,255,0) 2px 9px),
+  linear-gradient(165deg,#343E45 0%,#252E34 48%,#1A2126 100%);}
+
+#menu[data-mood="all"] .mood--all,
+#menu[data-mood="fav"] .mood--fav,
+#menu[data-mood="novorichne"] .mood--novorichne,
+#menu[data-mood="mamini"] .mood--mamini,
+#menu[data-mood="osnovne"] .mood--osnovne,
+#menu[data-mood="asia"] .mood--asia{opacity:1}
+
+#menu[data-mood="novorichne"]{--mood-ink:#F8EFE2;--mood-sub:#CBB49E;--mood-accent:#E8A05C;--mood-bar:rgba(38,15,20,.94)}
+#menu[data-mood="asia"]{--mood-ink:#EDF2F4;--mood-sub:#A5B3BA;--mood-accent:#7FC9C0;--mood-bar:rgba(28,36,41,.94)}
+#menu[data-mood="mamini"]{--mood-ink:#3A2A16;--mood-sub:#7B6547;--mood-accent:#9C5A25;--mood-bar:rgba(226,207,176,.96)}
+#menu[data-mood="osnovne"]{--mood-ink:#2B2214;--mood-sub:#7E6A48;--mood-accent:#B8482C;--mood-bar:rgba(245,232,208,.96)}
+#menu[data-mood="fav"]{--mood-ink:#2A2114;--mood-sub:#7C6A4A;--mood-accent:#A8801F;--mood-bar:rgba(243,233,213,.96)}
+
+#menu h2,#menu .eyebrow,#menu .section-note,#menu .group-title,#menu .group-sub{transition:color .45s ease}
+#menu h2{color:var(--mood-ink)}
+#menu .eyebrow{color:var(--mood-accent)}
+#menu .section-note{color:var(--mood-sub)}
+#menu .group-title{color:var(--mood-ink)}
+#menu .group-sub{color:var(--mood-sub)}
 
 /* ---------- меню ---------- */
 .chips-bar{
   position:sticky;top:var(--hdr);z-index:30;
-  background:var(--bg2);padding:10px 0 12px;margin:0 0 6px;
+  background:var(--mood-bar);
+  backdrop-filter:blur(8px);
+  border-radius:14px;
+  padding:10px 12px 12px;margin:0 0 20px;
+  box-shadow:0 10px 24px -20px rgba(40,28,10,.9);
+  transition:background-color .5s ease;
 }
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   flex:none;padding:10px 16px;border:1px solid var(--line);border-radius:999px;
   background:var(--card);color:var(--body);font-size:14.5px;cursor:pointer;transition:.18s;
+  white-space:nowrap;
 }
 .chip:hover{border-color:#CFC3AE}
 .chip.is-active{background:var(--green);border-color:var(--green);color:#fff}
 
 .menu-group{margin:0 0 38px}
 .group-title{margin:0 0 4px;font-size:23px}
-.group-sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
-
+.group-sub{margin:0 0 14px;font-size:14px}
 .dish{
-  display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;padding:14px;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  display:grid;grid-template-columns:96px minmax(0,1fr) auto;
+  column-gap:16px;align-items:start;
+  margin-bottom:10px;padding:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
   transition:border-color .2s, box-shadow .2s, transform .2s;
   cursor:pointer;
 }
-.dish:hover{border-color:#D9CDB9;box-shadow:var(--shadow)}
+.dish:hover{border-color:#D9CDB9;box-shadow:var(--shadow);transform:translateY(-2px)}
 
 /* мініатюра страви */
 .dish-thumb{
-  position:relative;flex:none;
-  width:88px;height:88px;border-radius:14px;overflow:hidden;
+  position:relative;width:96px;height:96px;border-radius:16px;overflow:hidden;
   background:radial-gradient(circle at 32% 26%,#ffffff,#f3ece0 58%,#dfd3bf);
-  box-shadow:
-    inset 0 0 0 1px rgba(160,130,90,.34),
-    0 6px 14px rgba(90,64,26,.12);
+  box-shadow:inset 0 0 0 1px rgba(160,130,90,.34), 0 6px 14px rgba(90,64,26,.14);
 }
 .dish-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb-fallback{
@@ -374,23 +409,29 @@ img{max-width:100%;display:block}
 .dish-thumb.is-empty img{display:none}
 .dish-thumb.is-empty .thumb-fallback{display:grid}
 
-.dish-body{flex:1;min-width:0}
-.dish-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.dish-body{min-width:0}
 .dish-name{margin:0;font-size:18px;line-height:1.25}
 .dish-open{
   display:inline;background:none;border:0;padding:0;margin:0;
   font:inherit;color:inherit;text-align:left;cursor:pointer;
 }
 .dish-open:hover{color:var(--accent)}
-/* блок ціни та ваги — окрема колонка праворуч */
-.dish-kit{
-  flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;
-  padding-left:6px;
+.dish-desc{
+  margin:6px 0 0;font-size:14.5px;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
-.dish-price{font-weight:700;font-size:18px;line-height:1.15;white-space:nowrap;color:var(--ink)}
+.dish-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+.dish-meta:empty{display:none}
+
+/* колонка ціни та ваги */
+.dish-side{
+  display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+  min-width:72px;text-align:right;
+}
+.dish-price{font-weight:700;font-size:19px;line-height:1.15;white-space:nowrap;color:var(--ink)}
 .dish-weight{font-size:12.5px;line-height:1.2;white-space:nowrap;color:var(--muted)}
-.dish-desc{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
-.dish-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.dish-side .fav-btn{margin-top:6px;width:36px;height:36px;font-size:17px}
+
 .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12.5px}
 .pill--warn{background:#F9E7E4;color:#9A3B2A}
 .pill--new{background:#FDF0DC;color:#8A5A12}
@@ -406,14 +447,18 @@ img{max-width:100%;display:block}
   background:var(--card);border:1px dashed var(--line);border-radius:14px;
 }
 
-@media(max-width:520px){
-  .dish{gap:12px;padding:12px}
-  .dish-thumb{width:72px;height:72px;border-radius:12px}
-  .dish-price{font-size:16.5px}
-  .fav-btn{width:34px;height:34px;font-size:16px}
+@media(max-width:560px){
+  .dish{grid-template-columns:80px minmax(0,1fr) auto;column-gap:12px;padding:12px}
+  .dish-thumb{width:80px;height:80px;border-radius:14px}
+  .dish-name{font-size:17px}
+  .dish-price{font-size:17px}
+  .dish-side{min-width:64px}
+  .dish-side .fav-btn{width:34px;height:34px;font-size:16px}
+  .group-title{font-size:20px}
 }
 
 /* ---------- про заклад ---------- */
+#about{background:linear-gradient(180deg,#FBF7F0 0%,#F7F1E6 100%)}
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
 @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:22px}}
 .about-grid p{max-width:56ch;font-size:16.5px;color:var(--body)}
@@ -431,6 +476,13 @@ img{max-width:100%;display:block}
 .side-list button:hover{background:var(--bg3);border-color:#CFC3AE}
 
 /* ---------- бронювання ---------- */
+#booking{
+  background:
+    radial-gradient(90% 62% at 8% 0%, rgba(31,77,58,.12), rgba(31,77,58,0) 60%),
+    radial-gradient(80% 62% at 96% 100%, rgba(184,72,44,.12), rgba(184,72,44,0) 64%),
+    repeating-linear-gradient(94deg, rgba(150,120,70,.04) 0 2px, rgba(150,120,70,0) 2px 7px),
+    linear-gradient(180deg,#F6EFE4 0%,#EFE5D5 100%);
+}
 .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 @media(max-width:820px){.book-grid{grid-template-columns:1fr}}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -452,6 +504,7 @@ img{max-width:100%;display:block}
 .hint{font-size:13.5px;color:var(--muted)}
 
 /* ---------- контакти ---------- */
+#contacts{background:linear-gradient(180deg,#FBF7F0 0%,#F6EFE2 100%)}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
 .contact-card{padding:20px;background:var(--card);border:1px solid var(--line);
@@ -487,63 +540,114 @@ img{max-width:100%;display:block}
   body{padding-bottom:78px}
 }
 
-/* ---------- модальне вікно страви ---------- */
-.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
-.modal-backdrop{position:absolute;inset:0;background:rgba(26,18,8,.62);backdrop-filter:blur(3px);animation:fade .25s both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.modal-card{
-  position:relative;z-index:1;width:min(560px,100%);
-  max-height:min(88vh,860px);overflow:auto;
-  background:var(--card);border-radius:22px;
-  box-shadow:0 28px 70px rgba(0,0,0,.45);
-  animation:modalIn .3s cubic-bezier(.2,.7,.3,1) both;
+/* ---------- повноекранна сторінка блюда ---------- */
+.dishview{
+  position:fixed;inset:0;z-index:130;
+  background:var(--bg);color:var(--ink);
+  overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  animation:dvIn .26s ease both;
 }
-@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-.modal-close{
-  position:absolute;top:12px;right:12px;z-index:3;
-  width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;
-  background:rgba(255,255,255,.94);color:#2A2016;font-size:22px;line-height:1;
-  box-shadow:0 6px 16px rgba(0,0,0,.28);transition:.18s;
+@keyframes dvIn{from{opacity:0}to{opacity:1}}
+.dv-topbar{
+  position:sticky;top:0;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px max(20px, calc((100% - 920px)/2));
+  background:linear-gradient(180deg, rgba(251,247,240,.98) 62%, rgba(251,247,240,.60) 100%);
+  backdrop-filter:blur(10px);
 }
-.modal-close:hover{background:#fff;transform:scale(1.06)}
-.modal-photo{
-  position:relative;display:grid;place-items:center;
-  aspect-ratio:16/11;overflow:hidden;
+.dv-back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);
+  background:rgba(255,255,255,.92);color:var(--ink);
+  font-size:14.5px;font-weight:500;font-family:inherit;line-height:1;
+  cursor:pointer;transition:.18s;
+}
+.dv-back:hover{background:var(--ink);color:#fff}
+.dv-close{
+  width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);
+  background:rgba(255,255,255,.92);color:var(--ink);
+  font-size:22px;line-height:1;cursor:pointer;transition:.18s;
+}
+.dv-close:hover{background:var(--ink);color:#fff}
+
+.dv-inner{max-width:920px;margin:0 auto;padding:6px 20px 60px}
+.dv-photo{
+  position:relative;width:100%;aspect-ratio:16/9;max-height:52vh;
+  border-radius:22px;overflow:hidden;
+  display:grid;place-items:center;
   background:linear-gradient(140deg,#4a3520,#2b1d0f);
+  box-shadow:0 18px 44px rgba(60,40,10,.22);
 }
-.modal-photo img{width:100%;height:100%;object-fit:cover}
-.modal-empty{
-  display:none;width:min(58%,210px);aspect-ratio:1;border-radius:50%;
-  place-items:center;
-  border:1px dashed rgba(160,128,80,.65);
-  font-family:Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
-  color:#C4735A;text-align:center;
+.dv-photo img{width:100%;height:100%;object-fit:cover}
+.dv-empty{
+  display:none;width:min(52%,220px);aspect-ratio:1;border-radius:50%;
+  place-items:center;padding:12px;text-align:center;
+  border:1px dashed rgba(160,128,80,.72);
+  font:600 13px/1.3 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;
+  color:#B8482C;
 }
-.modal-photo.is-empty{background:radial-gradient(circle at 50% 35%,#F4EDE1,#D8C9B0)}
-.modal-photo.is-empty img{display:none}
-.modal-photo.is-empty .modal-empty{display:grid}
-.modal-body{padding:20px 22px 24px}
-.modal-cat{margin:0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.modal-title{margin:6px 0 8px;font-size:clamp(22px,4.4vw,28px);line-height:1.2}
-.modal-price{margin:0 0 14px;font-size:21px;font-weight:700;color:var(--accent)}
-.modal-desc{margin:0 0 16px;color:var(--body);font-size:15.5px;white-space:pre-line}
-.modal-allergens{
-  margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
-  background:var(--bg2);font-size:13.5px;color:var(--muted);
-  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+.dv-photo.is-empty{background:radial-gradient(circle at 50% 35%,#F7F0E4,#D9C9AE)}
+.dv-photo.is-empty img{display:none}
+.dv-photo.is-empty .dv-empty{display:grid}
+
+.dv-body{padding:24px 0 0}
+.dv-cat{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.dv-title{margin:8px 0 14px;font-size:clamp(26px,5vw,40px);line-height:1.08}
+.dv-facts{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0 0 16px}
+.dv-price{font-size:26px;font-weight:700;color:var(--accent);line-height:1}
+.dv-weight{font-size:15px;color:var(--muted)}
+.dv-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.dv-desc{margin:0 0 22px;font-size:17px;line-height:1.58;color:var(--body);max-width:64ch}
+.dv-tip{
+  margin:0 0 24px;padding:16px 18px;border-radius:16px;
+  background:linear-gradient(135deg, rgba(31,77,58,.09), rgba(184,72,44,.09));
+  border:1px solid var(--line);
 }
-.modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.dv-tip h3{margin:0 0 6px;font-size:14px;font-family:inherit;font-weight:600;letter-spacing:.02em;color:var(--green);text-transform:uppercase}
+.dv-tip p{margin:0;font-size:15.5px;color:var(--body)}
+.dv-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+
+.dv-similar h3{margin:0 0 12px;font-size:20px}
+.dv-similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.dv-similar-grid{grid-template-columns:1fr}}
+.sim-card{
+  display:flex;align-items:center;gap:12px;width:100%;
+  padding:10px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;
+  transition:border-color .2s, box-shadow .2s, transform .2s;
+}
+.sim-card:hover{border-color:#D9CDB9;box-shadow:var(--shadow);transform:translateY(-2px)}
+.sim-thumb{
+  position:relative;flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 32% 26%,#ffffff,#f3ece0 58%,#dfd3bf);
+  box-shadow:inset 0 0 0 1px rgba(160,130,90,.32);
+}
+.sim-thumb img{width:100%;height:100%;object-fit:cover}
+.sim-thumb.is-empty img{display:none}
+.sim-thumb.is-empty::after{
+  content:"La Famiglia";position:absolute;inset:0;
+  display:grid;place-items:center;padding:6px;text-align:center;
+  font:600 8px/1.25 Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#B8482C;
+}
+.sim-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sim-name{display:block;font-family:Georgia,serif;font-size:14.5px;line-height:1.25}
+.sim-price{display:block;font-size:13.5px;font-weight:700;color:var(--accent)}
 
 @media(max-width:480px){
-  .modal{padding:10px}
-  .modal-card{border-radius:18px}
-  .modal-body{padding:16px 16px 20px}
+  .dv-inner{padding:4px 14px 52px}
+  .dv-photo{border-radius:16px;aspect-ratio:4/3;max-height:44vh}
+  .dv-topbar{padding:10px 14px}
+  .dv-back{padding:9px 14px;font-size:13.5px}
+  .dv-close{width:38px;height:38px;font-size:20px}
+  .dv-desc{font-size:16px}
 }
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-bg{transform:none!important}
 }
 </style>
 </head>
@@ -568,7 +672,10 @@ img{max-width:100%;display:block}
 
 <main>
 
+<!-- ===== HERO з фоновим фото і параллаксом ===== -->
 <section id="top" class="hero">
+  <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow">Ресторан сімейних цінностей</p>
     <h1>La Famiglia</h1>
@@ -587,34 +694,32 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ===== ТОП-10: один накритий стіл. Лише тут, на головній ===== -->
+<!-- ===== ТОП-10: один накритий стіл ===== -->
 <section id="top10" class="section">
   <div class="wrap">
     <p class="eyebrow">Найпопулярніше</p>
     <h2 id="top-title">Топ-10 тижня</h2>
-    <p class="section-note">Десять страв, які замовляють найчастіше. Натисніть на тарілку — відкриється повна картка страви з фото, описом, вагою та ціною.</p>
+    <p class="section-note">Десять страв, які замовляють найчастіше. Натисніть на тарілку — відкриється повна сторінка страви з фото, описом, вагою, ціною та порадою від шефа.</p>
     <div class="tablecloth">
       <div class="plates" id="top-grid"></div>
     </div>
   </div>
 </section>
 
-<!-- ===== атмосферний фото-розділ №1 (файл atmo-hall.jpg у корені) ===== -->
-<section class="atmo atmo--hall" aria-labelledby="atmo-1-title">
-  <div class="wrap">
-    <div class="atmo-inner">
-      <p class="atmo-eyebrow">Атмосфера</p>
-      <h2 id="atmo-1-title">Тепле світло, льон і аромат свіжої випічки</h2>
-      <p>Заходьте родиною на сніданок чи вечерю — ми подбаємо про затишок, дитячі місця й кожну тарілку на столі.</p>
-      <a class="btn btn--small" href="#booking">Забронювати столик</a>
-    </div>
+<!-- ===== МЕНЮ: зі зміною настрою розділів ===== -->
+<section id="menu" class="section" data-mood="all">
+  <div class="mood-layers" aria-hidden="true">
+    <div class="mood-layer mood--all"></div>
+    <div class="mood-layer mood--fav"></div>
+    <div class="mood-layer mood--novorichne"></div>
+    <div class="mood-layer mood--mamini"></div>
+    <div class="mood-layer mood--osnovne"></div>
+    <div class="mood-layer mood--asia"></div>
   </div>
-</section>
-
-<section id="menu" class="section section--alt">
   <div class="wrap">
+    <p class="eyebrow">Наше меню</p>
     <h2>Меню</h2>
-    <p class="section-note">Оберіть розділ. Зірочкою ☆ позначайте улюблені страви — вони зберігаються у вашому браузері. Натисніть на страву, щоб побачити її картку.</p>
+    <p class="section-note">Оберіть розділ. Зірочкою ☆ позначайте улюблені страви — вони зберігаються у вашому браузері. Натисніть на страву, щоб відкрити її повну сторінку.</p>
     <div class="chips-bar"><div class="chips" id="chips"></div></div>
     <div id="menu-list">
       <noscript><p class="empty">Для перегляду меню увімкніть JavaScript. Замовити можна за телефоном <a href="tel:+380994597382">+380 99 45 97 382</a>.</p></noscript>
@@ -643,19 +748,7 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ===== атмосферний фото-розділ №2 (файл atmo-kitchen.jpg у корені) ===== -->
-<section class="atmo atmo--kitchen" aria-labelledby="atmo-2-title">
-  <div class="wrap">
-    <div class="atmo-inner">
-      <p class="atmo-eyebrow">Кухня</p>
-      <h2 id="atmo-2-title">Готуємо щодня з нуля</h2>
-      <p>Вареники ліпимо руками, бульйони варимо з ранку, рибу отримуємо свіжою. Тому смак — як удома, тільки краще.</p>
-      <a class="btn btn--small" href="#top10">Подивитись топ-10</a>
-    </div>
-  </div>
-</section>
-
-<section id="booking" class="section section--alt">
+<section id="booking" class="section">
   <div class="wrap">
     <h2>Бронювання столика</h2>
     <p class="section-note">Заповніть форму — ми сформуємо повідомлення, яке можна надіслати нам або використати під час дзвінка.</p>
@@ -732,27 +825,37 @@ img{max-width:100%;display:block}
   </div>
 </footer>
 
-<!-- ===== модальне вікно страви ===== -->
-<div class="modal" id="dish-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-card" role="document">
-    <button class="modal-close" type="button" aria-label="Закрити" data-close>×</button>
-    <div class="modal-photo" id="modal-photo">
-      <img id="modal-img" alt="" decoding="async">
-      <div class="modal-empty" aria-hidden="true">La Famiglia</div>
+<!-- ===== повноекранна сторінка блюда ===== -->
+<div class="dishview" id="dishview" role="dialog" aria-modal="true" aria-labelledby="dv-title" aria-hidden="true" hidden>
+  <div class="dv-topbar">
+    <button class="dv-back" type="button" data-dv-close>← Назад до меню</button>
+    <button class="dv-close" type="button" data-dv-close aria-label="Закрити">×</button>
+  </div>
+  <div class="dv-inner">
+    <div class="dv-photo" id="dv-photo">
+      <img id="dv-img" alt="" decoding="async">
+      <div class="dv-empty" aria-hidden="true">LA FAMIGLIA</div>
     </div>
-    <div class="modal-body">
-      <p class="modal-cat" id="modal-cat"></p>
-      <h3 class="modal-title" id="modal-title"></h3>
-      <p class="modal-price" id="modal-price"></p>
-      <p class="modal-desc" id="modal-desc"></p>
-      <div class="modal-allergens" id="modal-allergens" hidden>
-        <span>Містить алергени:</span>
-        <span id="modal-allergens-list"></span>
+    <div class="dv-body">
+      <p class="dv-cat" id="dv-cat"></p>
+      <h2 class="dv-title" id="dv-title"></h2>
+      <div class="dv-facts">
+        <span class="dv-price" id="dv-price"></span>
+        <span class="dv-weight" id="dv-weight"></span>
       </div>
-      <div class="modal-actions">
-        <a class="btn btn--small" href="#booking" data-close>Забронювати столик</a>
-        <a class="btn btn--ghost btn--small" href="tel:+380994597382">Подзвонити</a>
+      <div class="dv-badges" id="dv-badges" hidden></div>
+      <p class="dv-desc" id="dv-desc"></p>
+      <div class="dv-tip" id="dv-tip-wrap">
+        <h3>Порада від шефа</h3>
+        <p id="dv-tip"></p>
+      </div>
+      <div class="dv-actions">
+        <a class="btn" href="#booking" data-dv-close>Забронювати столик</a>
+        <a class="btn btn--ghost" href="tel:+380994597382">Подзвонити</a>
+      </div>
+      <div class="dv-similar" id="dv-similar-wrap">
+        <h3>Схожі страви</h3>
+        <div class="dv-similar-grid" id="dv-similar"></div>
       </div>
     </div>
   </div>
@@ -772,11 +875,11 @@ img{max-width:100%;display:block}
    1) CONFIG   — заголовок топ-10 і контакти.
    2) menuData — страви по розділах. id має бути унікальним.
                  image: "dish-….jpg" — файл у корені репозиторію;
-                 image: ""             — гарна заглушка замість фото.
+                 image: ""             — акуратна заглушка замість фото;
+                 tip                   — «Порада від шефа» на сторінці блюда.
    3) TOP      — 10 страв у тому порядку, як вони на «столі».
 
-   Фото лежать поруч з index.html (без папки images/).
-   Відповідність файлів знімкам (за порядком скріншотів):
+   Файли в корені репозиторію (без папки images/):
      dish-1364198.jpg — Роял-рол з креветкою та вугрем
      dish-1364202.jpg — Вареники з сиром
      dish-1364591.jpg — Дитячі пельмені кольорові
@@ -786,10 +889,8 @@ img{max-width:100%;display:block}
      dish-2122959.jpg — Олівʼє з курячим філе
      dish-2123000.jpg — Карпачо з буряка з фета-еспумою
      dish-2123015.jpg — Карпачо з телятини
-   Якщо файл не до тієї страви — просто поміняйте рядок image: у потрібної позиції.
-
-   Атмосферні фото-розділи: покладіть у корінь atmo-hall.jpg та
-   atmo-kitchen.jpg — вони підхопляться автоматично (див. CSS .atmo::before).
+   Фон hero:   e0617c8c-7521-41c2-8e1f-4acfc570d22a.webp
+   Фон столу:  11e8a4b2-3944-492e-a460-5ecc15f43bd9.webp
    ===================================================================== */
 
 const CONFIG = {
@@ -803,50 +904,67 @@ const CONFIG = {
 const menuData = [
   { id: "novorichne", name: "Новорічне меню", items: [
     { id: "carpaccio-teliatyny", name: "Карпачо з телятини", price: 300, image: "dish-2123015.jpg",
-      desc: "Тонкі слайси ніжної телятини зі стружкою пармезану, каперсами, свіжою руколою, оливковою олією та фірмовою заправкою. Подається з хрустким бріошем." },
+      desc: "Тонкі слайси ніжної телятини зі стружкою пармезану, каперсами, свіжою руколою, оливковою олією та фірмовою заправкою. Подається з хрустким бріошем.",
+      tip: "Ідеально до келиха легкого червоного вина або просекко. Карпачо не любить чекати — смакуйте одразу, поки телятина ще прохолодна." },
     { id: "carpaccio-buriak", name: "Карпачо з буряка з фета-еспумою", price: 180, weight: 200, image: "dish-2123000.jpg",
       desc: "Тонкі слайси ніжного буряка з повітряною еспумою із сиру фета, обсмаженим фундуком та мікрогріном. Вишукане поєднання солодкуватого буряка, вершкової солоності фети та горіхових ноток.",
-      allergens: ["Горіхи"], tags: ["Алергени"] },
+      allergens: ["Горіхи"],
+      tip: "Найкраще смакує охолодженим, як закуска перед основною стравою. Спробуйте з білим сухим вином." },
     { id: "olivie", name: "Олівʼє з курячим філе", price: 240, weight: 300, image: "dish-2122959.jpg",
-      desc: "Класичний салат: картопля, морква, огірок свіжий, огірок маринований, куряче філе, горошок, зелена цибуля, відварне яйце. Заправляємо домашнім майонезом та подаємо з червоною ікрою." }
+      desc: "Класичний салат: картопля, морква, огірок свіжий, огірок маринований, куряче філе, горошок, зелена цибуля, відварне яйце. Заправляємо домашнім майонезом та подаємо з червоною ікрою.",
+      allergens: ["Яйця", "Гірчиця"],
+      tip: "Чудово поєднується з бородинським хлібом та солоними огірками. Смакує й наступного дня." }
   ]},
 
   { id: "mamini", name: "Мамини (вареники, пельмені)", items: [
-    { id: "pelmeni-koliorovi", name: "Дитячі пельмені кольорові", price: 150, image: "dish-1364591.jpg" },
+    { id: "pelmeni-koliorovi", name: "Дитячі пельмені кольорові", price: 150, image: "dish-1364591.jpg",
+      desc: "Маленькі кольорові пельмені ручної ліпки з ніжною начинкою — спеціально для найменших гостей.",
+      tip: "Дітям до вподоби зі сметаною та вершковим маслом. Дорослим радимо спробувати з обсмаженою цибулею." },
     { id: "varen-syr", name: "Вареники з сиром", price: 190, image: "dish-1364202.jpg",
-      desc: "Ніжні мамині вареники з ароматною сирною начинкою, подаються з вершковим маслом, ніжною сметаною та тертим пармезаном." },
+      desc: "Ніжні мамині вареники з ароматною сирною начинкою, подаються з вершковим маслом, ніжною сметаною та тертим пармезаном.",
+      allergens: ["Молоко", "Глютен"],
+      tip: "Класика зі сметаною та ягідним варенням. До них іде травʼяний чай або домашній узвар." },
     /* Вага: на знімку позначено «40, 270 г» — тут вказано 270 г, уточніть у закладі. */
-    { id: "varen-bekon", name: "Вареники з картоплею та беконом", price: 190, weight: 270, image: "" }
+    { id: "varen-bekon", name: "Вареники з картоплею та беконом", price: 190, weight: 270, image: "",
+      desc: "Домашні вареники з картопляною начинкою та обсмаженим беконом. Подаються гарячими зі сметаною та свіжою зеленню.",
+      tip: "Подавайте гарячими зі сметаною та зеленню. До них добре підійде склянка холодного квасу." }
   ]},
 
   { id: "osnovne", name: "Основне меню", subtitle: "Сніданки All Day", items: [
     { id: "krok-madam", name: "Крок-мадам з яловичиною", price: 260, weight: 280, image: "dish-2112981.jpg",
       desc: "Тости бріош із томленими яловичими щічками, гірчичним айолі, трюфельним соусом, смаженим яйцем та корнішонами.",
-      allergens: ["Гірчиця", "Молоко", "Яйця"], tags: ["Алергени"] },
+      allergens: ["Гірчиця", "Молоко", "Яйця"],
+      tip: "Ідеальний сніданок або обід: до нього радимо свіжовижатий апельсиновий сік чи лате." },
     { id: "syrnyky-try-moloka", name: "Солодкі сирники «Три молока»", price: 230, weight: 320, image: "dish-2047150.jpg",
       desc: "Запечені у печі, з додаванням соусу «три молока», вершкового крему та горішків.",
-      allergens: ["Глютен", "Молоко", "Горіхи", "Яйця"], tags: ["Алергени"] },
+      allergens: ["Глютен", "Молоко", "Горіхи", "Яйця"],
+      tip: "Найсмачніші теплими, з ягодами та кавою на ваш вибір." },
     { id: "syrnyky-soloni", name: "Солоні сирники", price: 200, weight: 250, image: "dish-2043253.jpg",
-      desc: "Запікаються з зеленню. Подаються з морквʼяним мусом та сметаною." }
+      desc: "Запікаються з зеленню. Подаються з морквʼяним мусом та сметаною.",
+      allergens: ["Молоко", "Яйця"],
+      tip: "Чудовий старт дня разом зі скремблом або просто з зеленню та сметаною." }
   ]},
 
   { id: "asia", name: "Asia menu", subtitle: "Роли", items: [
     { id: "roial-rol", name: "Роял-рол з креветкою та вугрем", price: 370, weight: 360, image: "dish-1364198.jpg",
       desc: "Креветка, вугор копчений, ікра тобіко, ікра червона, крем-сир, огірок свіжий, авокадо.",
-      allergens: ["Молюски", "Риба"], tags: ["Алергени"] },
+      allergens: ["Молюски", "Риба"],
+      tip: "До ролу пасує соєвий соус із васабі та маринований імбир. Спробуйте з холодним саке або зеленим чаєм." },
     { id: "rol-tokio", name: "Рол Токіо", price: 380, weight: 300, image: "",
       desc: "Вибух морепродуктів без рису: ніжний вершковий сир, креветка…",
-      tags: ["Алергени"], badge: "Щось новеньке" },
+      allergens: ["Молюски", "Риба"],
+      badge: "Щось новеньке",
+      tip: "Без рису — легкий і насичений. Найкраще розкривається з васабі та гострим соєвим соусом." },
     { id: "rol-losos", name: "Рол з лососем та креветкою", price: 330, weight: 380, image: "",
-      desc: "Лосось, креветка…", allergens: ["Риба", "Молюски"] }
+      desc: "Лосось, креветка…",
+      allergens: ["Риба", "Молюски"],
+      tip: "Подавайте з понзу або соєвим соусом. До лосося іде біле вино або апельсиновий сік." }
   ]}
 
-  /* Порожні розділи з кабінету — додайте позиції та розкоментуйте:
+  /* Порожні розділи — додайте позиції та розкоментуйте:
   ,{ id: "dytyache", name: "Дитяче меню", items: [] },
   { id: "bezalko",  name: "Безалкогольні напої", items: [] },
-  { id: "bezalko-vyna", name: "Безалкогольні вина", items: [] },
-  { id: "vyno",     name: "Вино", items: [] },
-  { id: "alko",     name: "Алкогольні напої", items: [] }
+  { id: "vyno",     name: "Вино", items: [] }
   */
 ];
 
@@ -880,73 +998,142 @@ const saveFavs = () => {
 
 let current = "all";
 
-/* ---------- модальне вікно ---------- */
-const modal = document.getElementById("dish-modal");
-const modalPhoto = document.getElementById("modal-photo");
-const modalImg = document.getElementById("modal-img");
-let lastFocus = null;
+/* ---------- настрій розділу меню ---------- */
+const MOODS = ["all", "fav", "novorichne", "mamini", "osnovne", "asia"];
+function applyMood() {
+  const el = document.getElementById("menu");
+  if (!el) return;
+  el.dataset.mood = MOODS.indexOf(current) >= 0 ? current : "all";
+}
+
+/* ---------- повноекранна сторінка блюда ---------- */
+const dv = document.getElementById("dishview");
+const dvPhoto = document.getElementById("dv-photo");
+const dvImg = document.getElementById("dv-img");
+let dvLastFocus = null;
 
 function openDish(id) {
   const it = byId.get(id);
   if (!it) return;
 
-  lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-  if (it.image) {
-    modalPhoto.classList.remove("is-empty");
-    modalImg.hidden = false;
-    modalImg.alt = it.name;
-    modalImg.onerror = () => { modalImg.hidden = true; modalPhoto.classList.add("is-empty"); };
-    modalImg.src = it.image;
-  } else {
-    modalImg.onerror = null;
-    modalImg.hidden = true;
-    modalImg.removeAttribute("src");
-    modalPhoto.classList.add("is-empty");
+  if (dv.hidden && document.activeElement instanceof HTMLElement) {
+    dvLastFocus = document.activeElement;
   }
 
-  document.getElementById("modal-cat").textContent = it.cat ? it.cat.name : "";
-  document.getElementById("modal-title").textContent = it.name;
-  document.getElementById("modal-price").textContent =
-    it.price + " ₴" + (it.weight ? " · " + it.weight + " г" : "");
+  if (it.image) {
+    dvPhoto.classList.remove("is-empty");
+    dvImg.hidden = false;
+    dvImg.alt = it.name;
+    dvImg.onerror = () => { dvImg.hidden = true; dvPhoto.classList.add("is-empty"); };
+    dvImg.src = it.image;
+  } else {
+    dvImg.onerror = null;
+    dvImg.hidden = true;
+    dvImg.removeAttribute("src");
+    dvPhoto.classList.add("is-empty");
+  }
 
-  const desc = document.getElementById("modal-desc");
+  document.getElementById("dv-cat").textContent = it.cat ? it.cat.name : "";
+  document.getElementById("dv-title").textContent = it.name;
+  document.getElementById("dv-price").textContent = it.price + " ₴";
+
+  const w = document.getElementById("dv-weight");
+  w.textContent = it.weight ? it.weight + " г" : "";
+  w.hidden = !it.weight;
+
+  const badges = [];
+  if (it.badge) badges.push('<span class="pill pill--new">✨ ' + esc(it.badge) + '</span>');
+  (it.allergens || []).forEach(a =>
+    badges.push('<span class="pill pill--warn">⚠ ' + esc(a) + '</span>'));
+  const bwrap = document.getElementById("dv-badges");
+  bwrap.innerHTML = badges.join("");
+  bwrap.hidden = !badges.length;
+
+  const desc = document.getElementById("dv-desc");
   desc.textContent = it.desc || "";
   desc.hidden = !it.desc;
 
-  const alg = document.getElementById("modal-allergens");
-  const algList = document.getElementById("modal-allergens-list");
-  if (it.allergens && it.allergens.length) {
-    alg.hidden = false;
-    algList.innerHTML = it.allergens.map(a => '<span class="pill pill--warn">⚠ ' + esc(a) + '</span>').join(" ");
+  const tipWrap = document.getElementById("dv-tip-wrap");
+  if (it.tip) {
+    tipWrap.hidden = false;
+    document.getElementById("dv-tip").textContent = it.tip;
   } else {
-    alg.hidden = true;
-    algList.innerHTML = "";
+    tipWrap.hidden = true;
   }
 
-  modal.hidden = false;
-  modal.setAttribute("aria-hidden", "false");
+  renderSimilar(it);
+
+  dv.hidden = false;
+  dv.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-  modal.querySelector(".modal-close").focus();
+  dv.scrollTop = 0;
+
+  const back = dv.querySelector(".dv-back");
+  if (back) back.focus({ preventScroll: true });
 }
 
 function closeDish() {
-  if (modal.hidden) return;
-  modal.hidden = true;
-  modal.setAttribute("aria-hidden", "true");
+  if (dv.hidden) return;
+  dv.hidden = true;
+  dv.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
-  if (lastFocus && typeof lastFocus.focus === "function") {
-    try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+  if (dvLastFocus && typeof dvLastFocus.focus === "function") {
+    try { dvLastFocus.focus({ preventScroll: true }); } catch (e) { dvLastFocus.focus(); }
   }
 }
 
-modal.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeDish));
+function renderSimilar(it) {
+  const wrap = document.getElementById("dv-similar-wrap");
+  const grid = document.getElementById("dv-similar");
+  let pool = it.cat ? it.cat.items.filter(x => x.id !== it.id).slice(0, 3) : [];
+
+  if (pool.length < 2) {
+    for (const c of menuData) {
+      if (it.cat && c.id === it.cat.id) continue;
+      for (const x of c.items) {
+        if (pool.length >= 3) break;
+        if (!pool.some(y => y.id === x.id)) pool.push(x);
+      }
+      if (pool.length >= 3) break;
+    }
+  }
+  pool = pool.slice(0, 3);
+
+  if (!pool.length) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+
+  grid.innerHTML = pool.map(x => {
+    const has = !!x.image;
+    return '<button class="sim-card" type="button" data-id="' + x.id + '">' +
+      '<span class="sim-thumb' + (has ? '' : ' is-empty') + '">' +
+        (has ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" decoding="async">' : '') +
+      '</span>' +
+      '<span class="sim-body">' +
+        '<span class="sim-name">' + esc(x.name) + '</span>' +
+        '<span class="sim-price">' + x.price + ' ₴</span>' +
+      '</span>' +
+    '</button>';
+  }).join("");
+
+  grid.querySelectorAll(".sim-thumb img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      img.parentElement.classList.add("is-empty");
+    });
+  });
+  grid.querySelectorAll(".sim-card").forEach(btn => {
+    btn.addEventListener("click", () => { openDish(btn.dataset.id); dv.scrollTop = 0; });
+  });
+}
+
+dv.querySelectorAll("[data-dv-close]").forEach(el => el.addEventListener("click", closeDish));
 
 document.addEventListener("keydown", e => {
-  if (modal.hidden) return;
+  if (dv.hidden) return;
   if (e.key === "Escape") { closeDish(); return; }
   if (e.key === "Tab") {
-    const f = [...modal.querySelectorAll("button, a[href]")].filter(el => !el.hidden && el.offsetParent !== null);
+    const f = Array.from(dv.querySelectorAll('button, a[href]'))
+      .filter(el => !el.hidden && el.offsetParent !== null);
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -958,27 +1145,26 @@ document.addEventListener("keydown", e => {
 function dishCard(it) {
   const fav = favs.has(it.id);
   const has = !!it.image;
+  const meta = [];
+  if (it.allergens && it.allergens.length) meta.push('<span class="pill pill--warn">⚠ Алергени</span>');
+  if (it.badge) meta.push('<span class="pill pill--new">✨ ' + esc(it.badge) + '</span>');
+
   return '<article class="dish" data-id="' + it.id + '">' +
     '<div class="dish-thumb' + (has ? '' : ' is-empty') + '">' +
       (has ? '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async">' : '') +
       '<span class="thumb-fallback" aria-hidden="true">La<br>Famiglia</span>' +
     '</div>' +
     '<div class="dish-body">' +
-      '<div class="dish-top">' +
-        '<h3 class="dish-name"><button class="dish-open" type="button">' + esc(it.name) + '</button></h3>' +
-        '<div class="dish-kit">' +
-          '<span class="dish-price">' + it.price + ' ₴</span>' +
-          (it.weight ? '<span class="dish-weight">' + it.weight + ' г</span>' : '') +
-        '</div>' +
-      '</div>' +
+      '<h3 class="dish-name"><button class="dish-open" type="button">' + esc(it.name) + '</button></h3>' +
       (it.desc ? '<p class="dish-desc">' + esc(it.desc) + '</p>' : '') +
-      '<div class="dish-meta">' +
-        (it.tags || []).map(t => '<span class="pill pill--warn">⚠ ' + esc(t) + '</span>').join('') +
-        (it.badge ? '<span class="pill pill--new">✨ ' + esc(it.badge) + '</span>' : '') +
-      '</div>' +
+      '<div class="dish-meta">' + meta.join('') + '</div>' +
     '</div>' +
-    '<button class="fav-btn" type="button" aria-pressed="' + fav + '" ' +
-      'aria-label="Додати в обране" title="В обране">' + (fav ? '★' : '☆') + '</button>' +
+    '<div class="dish-side">' +
+      '<span class="dish-price">' + it.price + ' ₴</span>' +
+      (it.weight ? '<span class="dish-weight">' + it.weight + ' г</span>' : '') +
+      '<button class="fav-btn" type="button" aria-pressed="' + fav + '" ' +
+        'aria-label="Додати в обране" title="В обране">' + (fav ? '★' : '☆') + '</button>' +
+    '</div>' +
   '</article>';
 }
 
@@ -1014,6 +1200,7 @@ function renderChips() {
 }
 
 function renderList(filter) {
+  applyMood();
   const root = document.getElementById("menu-list");
   let html = "";
 
@@ -1041,9 +1228,12 @@ function renderList(filter) {
   root.innerHTML = html;
   bindFavs(root);
 
-  /* аккуратна заглушка, якщо файл фото не знайшовся */
+  /* акуратна заглушка, якщо файл фото не знайшовся */
   root.querySelectorAll(".dish-thumb img").forEach(img => {
-    img.addEventListener("error", () => img.parentElement.classList.add("is-empty"));
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      img.parentElement.classList.add("is-empty");
+    });
   });
 
   root.querySelectorAll(".dish").forEach(card => {
@@ -1064,11 +1254,11 @@ function renderTop() {
     const n = String(i + 1).padStart(2, "0");
     const has = !!it.image;
     return '<button class="plate" type="button" data-id="' + it.id + '" style="animation-delay:' + (i * 55) + 'ms" ' +
-        'aria-label="' + esc(it.name) + ', ' + it.price + ' ₴ — відкрити опис">' +
+        'aria-label="' + esc(it.name) + ', ' + it.price + ' ₴ — відкрити сторінку страви">' +
       '<span class="plate-dish">' +
         '<span class="plate-photo' + (has ? '' : ' is-empty') + '">' +
           (has ? '<img src="' + esc(it.image) + '" alt="" decoding="async">' : '') +
-          '<span class="plate-empty">La Famiglia</span>' +
+          '<span class="plate-empty">LA FAMIGLIA</span>' +
         '</span>' +
         '<span class="plate-num" aria-hidden="true">' + n + '</span>' +
       '</span>' +
@@ -1079,7 +1269,10 @@ function renderTop() {
   }).join("");
 
   root.querySelectorAll(".plate-photo img").forEach(img => {
-    img.addEventListener("error", () => img.parentElement.classList.add("is-empty"));
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      img.parentElement.classList.add("is-empty");
+    });
   });
   root.querySelectorAll(".plate").forEach(btn => {
     btn.addEventListener("click", () => openDish(btn.dataset.id));
@@ -1170,6 +1363,45 @@ function paintStatus() {
 /* -------- посилання на Telegram із CONFIG -------- */
 document.getElementById("tg-link").href = CONFIG.telegram;
 document.getElementById("tg-link-2").href = CONFIG.telegram;
+
+/* -------- параллакс hero -------- */
+(function initParallax() {
+  const bg = document.getElementById("hero-bg");
+  const hero = document.getElementById("top");
+  if (!bg || !hero) return;
+
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = mq.matches;
+  try {
+    mq.addEventListener("change", e => {
+      reduce = e.matches;
+      if (reduce) bg.style.transform = "translate3d(0,0,0)";
+    });
+  } catch (e) {}
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    if (reduce) return;
+    const r = hero.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+
+    const scrolled = Math.max(0, -r.top);
+    const maxShift = hero.offsetHeight * 0.13;
+    const factor = window.innerWidth < 768 ? 0.22 : 0.38;
+    const y = Math.min(maxShift, scrolled * factor);
+    bg.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+  };
+
+  const onScroll = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
+})();
 
 /* -------- старт -------- */
 document.getElementById("year").textContent = new Date().getFullYear();
