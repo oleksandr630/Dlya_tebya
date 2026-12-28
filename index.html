@@ -129,40 +129,57 @@ img{max-width:100%;display:block}
 .tablecloth{
   position:relative;
   margin:0 0 8px;
-  padding:40px 26px 34px;
-  border-radius:28px;
+  padding:42px 26px 36px;
+  border-radius:30px;
   overflow:hidden;
-  background-color:#E9DCC6;
+  isolation:isolate;
+  background-color:#E6D7BE;
   background-image:
-    radial-gradient(120% 80% at 50% -15%, rgba(255,255,255,.72), rgba(255,255,255,0) 62%),
-    radial-gradient(95% 60% at 50% 115%, rgba(110,78,34,.22), rgba(110,78,34,0) 70%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 2px, rgba(255,255,255,0) 2px 5px),
-    repeating-linear-gradient(0deg, rgba(94,70,38,.07) 0 2px, rgba(94,70,38,0) 2px 5px),
-    linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 38%);
+    /* верхнє мʼяке світло */
+    radial-gradient(120% 78% at 50% -12%, rgba(255,252,244,.88), rgba(255,252,244,0) 58%),
+    /* тепла виньєтка по кутах */
+    radial-gradient(78% 66% at 0% 0%, rgba(124,88,44,.24), rgba(124,88,44,0) 62%),
+    radial-gradient(78% 66% at 100% 0%, rgba(124,88,44,.24), rgba(124,88,44,0) 62%),
+    radial-gradient(88% 74% at 0% 100%, rgba(92,62,26,.32), rgba(92,62,26,0) 66%),
+    radial-gradient(88% 74% at 100% 100%, rgba(92,62,26,.32), rgba(92,62,26,0) 66%),
+    /* драпірування тканини */
+    repeating-linear-gradient(102deg,
+      rgba(255,255,255,0) 0 40px,
+      rgba(255,255,255,.26) 66px,
+      rgba(255,255,255,0) 92px,
+      rgba(122,88,42,.13) 124px,
+      rgba(255,255,255,0) 158px),
+    /* льняне переплетення */
+    repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1.5px, rgba(255,255,255,0) 1.5px 4px),
+    repeating-linear-gradient(0deg, rgba(104,78,40,.09) 0 1.5px, rgba(104,78,40,0) 1.5px 4px),
+    linear-gradient(180deg,#EFE3CE 0%, #E6D7BE 42%, #DBC8AA 100%);
   box-shadow:
-    inset 0 0 80px rgba(120,86,40,.24),
-    inset 0 2px 0 rgba(255,255,255,.6),
-    0 18px 40px rgba(70,48,18,.18);
+    inset 0 0 96px rgba(122,86,40,.26),
+    inset 0 3px 0 rgba(255,255,255,.62),
+    inset 0 -22px 38px rgba(104,72,32,.16),
+    0 24px 50px rgba(70,48,18,.22),
+    0 2px 0 rgba(255,255,255,.5);
 }
-/* мʼякі складки тканини */
+/* глибокі складки та приглушене світло */
 .tablecloth::before{
   content:"";
-  position:absolute;inset:-14%;
+  position:absolute;inset:-8%;z-index:0;
   pointer-events:none;
-  background:repeating-linear-gradient(103deg,
-    rgba(255,255,255,0) 0 46px,
-    rgba(255,255,255,.24) 74px,
-    rgba(255,255,255,0) 100px,
-    rgba(124,92,44,.10) 132px,
-    rgba(255,255,255,0) 168px);
-  opacity:.75;
+  background:
+    radial-gradient(58% 46% at 12% 80%, rgba(110,76,32,.20), rgba(110,76,32,0) 70%),
+    radial-gradient(58% 46% at 88% 80%, rgba(110,76,32,.20), rgba(110,76,32,0) 70%),
+    repeating-linear-gradient(115deg,
+      rgba(255,255,255,0) 0 58px,
+      rgba(255,255,255,.15) 88px,
+      rgba(255,255,255,0) 118px);
+  opacity:.9;
 }
 /* декоративна строчка по краю скатертини */
 .tablecloth::after{
   content:"";
-  position:absolute;inset:14px;
-  border-radius:20px;
-  border:1px dashed rgba(138,108,66,.38);
+  position:absolute;inset:14px;z-index:0;
+  border-radius:22px;
+  border:1px dashed rgba(138,108,66,.42);
   pointer-events:none;
 }
 
@@ -204,12 +221,12 @@ img{max-width:100%;display:block}
   padding:7px;border-radius:50%;
   background:radial-gradient(circle at 32% 26%,#ffffff,#f4eee3 55%,#dcd1bd);
   box-shadow:
-    0 12px 22px rgba(70,45,15,.28),
+    0 12px 22px rgba(70,45,15,.30),
     0 0 0 1px rgba(160,130,90,.35);
   transition:box-shadow .22s ease;
 }
 .plate:hover .plate-dish{
-  box-shadow:0 18px 28px rgba(70,45,15,.34), 0 0 0 1px rgba(160,130,90,.45);
+  box-shadow:0 18px 28px rgba(70,45,15,.38), 0 0 0 1px rgba(160,130,90,.45);
 }
 .plate-photo{
   display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;
@@ -220,7 +237,7 @@ img{max-width:100%;display:block}
 .plate-empty{display:none}
 .plate-photo.is-empty{
   background:radial-gradient(circle at 32% 26%,#ffffff,#f3ece0 55%,#e0d5c1);
-  box-shadow:inset 0 0 0 1px rgba(160,130,90,.4), inset 0 8px 18px rgba(120,90,50,.12);
+  box-shadow:inset 0 0 0 1px rgba(160,130,90,.40), inset 0 8px 18px rgba(120,90,50,.12);
   display:grid;place-items:center;
 }
 .plate-photo.is-empty img{display:none}
@@ -267,6 +284,51 @@ img{max-width:100%;display:block}
   .plate-note{display:none}
 }
 
+/* ---------- атмосферні фото-розділи ---------- */
+.atmo{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:76px 0;text-align:center;color:#F6EFE2;
+  background-color:#241809;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 3px, rgba(255,255,255,0) 3px 9px),
+    radial-gradient(110% 92% at 18% 0%, #6E4B20, transparent 62%),
+    radial-gradient(110% 92% at 86% 100%, #4A3216, transparent 60%),
+    linear-gradient(150deg,#3B2712,#1D1308);
+}
+/* фото-фон (якщо файла немає — лишається градієнт) */
+.atmo::before{
+  content:"";position:absolute;inset:-4%;z-index:-2;
+  background-image:url("atmo-hall.jpg");
+  background-size:cover;background-position:center;
+  transform:scale(1.06);
+}
+.atmo::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg, rgba(24,16,7,.66), rgba(24,16,7,.82)),
+    radial-gradient(90% 70% at 50% 50%, rgba(255,196,120,.14), rgba(255,196,120,0) 70%);
+}
+.atmo--kitchen{background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 3px, rgba(255,255,255,0) 3px 9px),
+    radial-gradient(110% 92% at 86% 0%, #2F5A43, transparent 62%),
+    radial-gradient(110% 92% at 12% 100%, #22382C, transparent 60%),
+    linear-gradient(150deg,#1F3A2C,#101C15);
+}
+.atmo--kitchen::before{background-image:url("atmo-kitchen.jpg")}
+.atmo--kitchen::after{background:
+    linear-gradient(180deg, rgba(12,24,18,.64), rgba(12,24,18,.82)),
+    radial-gradient(90% 70% at 50% 50%, rgba(255,206,140,.12), rgba(255,206,140,0) 70%);
+}
+.atmo-inner{max-width:640px;margin:0 auto}
+.atmo-eyebrow{
+  margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:#E9B182;
+}
+.atmo h2{margin:0 0 10px;font-size:clamp(26px,4.4vw,38px);color:#FBF7F0;line-height:1.15}
+.atmo p{margin:0 auto 24px;max-width:52ch;font-size:clamp(15px,2vw,17px);color:#E6DBC8}
+.atmo .btn{box-shadow:0 12px 26px rgba(0,0,0,.28)}
+@media(max-width:820px){.atmo{padding:56px 0}}
+
 /* ---------- меню ---------- */
 .chips-bar{
   position:sticky;top:var(--hdr);z-index:30;
@@ -284,16 +346,49 @@ img{max-width:100%;display:block}
 .menu-group{margin:0 0 38px}
 .group-title{margin:0 0 4px;font-size:23px}
 .group-sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
+
 .dish{
-  display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;padding:14px 16px;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;transition:.2s;
+  display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;padding:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  transition:border-color .2s, box-shadow .2s, transform .2s;
   cursor:pointer;
 }
 .dish:hover{border-color:#D9CDB9;box-shadow:var(--shadow)}
+
+/* мініатюра страви */
+.dish-thumb{
+  position:relative;flex:none;
+  width:88px;height:88px;border-radius:14px;overflow:hidden;
+  background:radial-gradient(circle at 32% 26%,#ffffff,#f3ece0 58%,#dfd3bf);
+  box-shadow:
+    inset 0 0 0 1px rgba(160,130,90,.34),
+    0 6px 14px rgba(90,64,26,.12);
+}
+.dish-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-fallback{
+  position:absolute;inset:0;display:none;place-items:center;padding:8px;
+  font:600 10px/1.3 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;
+  color:#B8482C;text-align:center;
+  background:radial-gradient(circle at 32% 26%,#ffffff,#f3ece0 58%,#e0d5c1);
+}
+.dish-thumb.is-empty img{display:none}
+.dish-thumb.is-empty .thumb-fallback{display:grid}
+
 .dish-body{flex:1;min-width:0}
-.dish-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-.dish-name{margin:0;font-size:18px}
-.dish-price{font-weight:700;font-size:18px;white-space:nowrap}
+.dish-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.dish-name{margin:0;font-size:18px;line-height:1.25}
+.dish-open{
+  display:inline;background:none;border:0;padding:0;margin:0;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;
+}
+.dish-open:hover{color:var(--accent)}
+/* блок ціни та ваги — окрема колонка праворуч */
+.dish-kit{
+  flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  padding-left:6px;
+}
+.dish-price{font-weight:700;font-size:18px;line-height:1.15;white-space:nowrap;color:var(--ink)}
+.dish-weight{font-size:12.5px;line-height:1.2;white-space:nowrap;color:var(--muted)}
 .dish-desc{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
 .dish-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12.5px}
@@ -305,9 +400,17 @@ img{max-width:100%;display:block}
 }
 .fav-btn:hover{background:#EAE2D3}
 .fav-btn[aria-pressed="true"]{background:#F7E6DE;color:var(--accent)}
+
 .empty{
   margin:0;padding:16px;color:var(--muted);font-size:14.5px;
   background:var(--card);border:1px dashed var(--line);border-radius:14px;
+}
+
+@media(max-width:520px){
+  .dish{gap:12px;padding:12px}
+  .dish-thumb{width:72px;height:72px;border-radius:12px}
+  .dish-price{font-size:16.5px}
+  .fav-btn{width:34px;height:34px;font-size:16px}
 }
 
 /* ---------- про заклад ---------- */
@@ -496,6 +599,18 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
+<!-- ===== атмосферний фото-розділ №1 (файл atmo-hall.jpg у корені) ===== -->
+<section class="atmo atmo--hall" aria-labelledby="atmo-1-title">
+  <div class="wrap">
+    <div class="atmo-inner">
+      <p class="atmo-eyebrow">Атмосфера</p>
+      <h2 id="atmo-1-title">Тепле світло, льон і аромат свіжої випічки</h2>
+      <p>Заходьте родиною на сніданок чи вечерю — ми подбаємо про затишок, дитячі місця й кожну тарілку на столі.</p>
+      <a class="btn btn--small" href="#booking">Забронювати столик</a>
+    </div>
+  </div>
+</section>
+
 <section id="menu" class="section section--alt">
   <div class="wrap">
     <h2>Меню</h2>
@@ -524,6 +639,18 @@ img{max-width:100%;display:block}
         <h3>Розділи меню</h3>
         <ul class="side-list" id="side-cats"></ul>
       </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== атмосферний фото-розділ №2 (файл atmo-kitchen.jpg у корені) ===== -->
+<section class="atmo atmo--kitchen" aria-labelledby="atmo-2-title">
+  <div class="wrap">
+    <div class="atmo-inner">
+      <p class="atmo-eyebrow">Кухня</p>
+      <h2 id="atmo-2-title">Готуємо щодня з нуля</h2>
+      <p>Вареники ліпимо руками, бульйони варимо з ранку, рибу отримуємо свіжою. Тому смак — як удома, тільки краще.</p>
+      <a class="btn btn--small" href="#top10">Подивитись топ-10</a>
     </div>
   </div>
 </section>
@@ -642,11 +769,13 @@ img{max-width:100%;display:block}
 /* =====================================================================
    РЕДАГУВАННЯ САЙТУ — усе нижче.
 
-   1) CONFIG — заголовок топ-10 і контакти.
-   2) MENU   — страви по розділах. id має бути унікальним.
-   3) TOP    — 10 страв у тому порядку, як вони на «столі».
+   1) CONFIG   — заголовок топ-10 і контакти.
+   2) menuData — страви по розділах. id має бути унікальним.
+                 image: "dish-….jpg" — файл у корені репозиторію;
+                 image: ""             — гарна заглушка замість фото.
+   3) TOP      — 10 страв у тому порядку, як вони на «столі».
 
-   Фото лежать у корені репозиторію (поруч з index.html).
+   Фото лежать поруч з index.html (без папки images/).
    Відповідність файлів знімкам (за порядком скріншотів):
      dish-1364198.jpg — Роял-рол з креветкою та вугрем
      dish-1364202.jpg — Вареники з сиром
@@ -657,8 +786,10 @@ img{max-width:100%;display:block}
      dish-2122959.jpg — Олівʼє з курячим філе
      dish-2123000.jpg — Карпачо з буряка з фета-еспумою
      dish-2123015.jpg — Карпачо з телятини
-   Якщо файл не до тієї страви — просто поміняйте рядок photo: у потрібної позиції.
-   photo: "" (порожньо) = гарна стилізована порожня тарілка-заглушка.
+   Якщо файл не до тієї страви — просто поміняйте рядок image: у потрібної позиції.
+
+   Атмосферні фото-розділи: покладіть у корінь atmo-hall.jpg та
+   atmo-kitchen.jpg — вони підхопляться автоматично (див. CSS .atmo::before).
    ===================================================================== */
 
 const CONFIG = {
@@ -669,45 +800,45 @@ const CONFIG = {
   openTo: 23
 };
 
-const MENU = [
+const menuData = [
   { id: "novorichne", name: "Новорічне меню", items: [
-    { id: "carpaccio-teliatyny", name: "Карпачо з телятини", price: 300, photo: "dish-2123015.jpg",
+    { id: "carpaccio-teliatyny", name: "Карпачо з телятини", price: 300, image: "dish-2123015.jpg",
       desc: "Тонкі слайси ніжної телятини зі стружкою пармезану, каперсами, свіжою руколою, оливковою олією та фірмовою заправкою. Подається з хрустким бріошем." },
-    { id: "carpaccio-buriak", name: "Карпачо з буряка з фета-еспумою", price: 180, weight: 200, photo: "dish-2123000.jpg",
+    { id: "carpaccio-buriak", name: "Карпачо з буряка з фета-еспумою", price: 180, weight: 200, image: "dish-2123000.jpg",
       desc: "Тонкі слайси ніжного буряка з повітряною еспумою із сиру фета, обсмаженим фундуком та мікрогріном. Вишукане поєднання солодкуватого буряка, вершкової солоності фети та горіхових ноток.",
       allergens: ["Горіхи"], tags: ["Алергени"] },
-    { id: "olivie", name: "Олівʼє з курячим філе", price: 240, weight: 300, photo: "dish-2122959.jpg",
+    { id: "olivie", name: "Олівʼє з курячим філе", price: 240, weight: 300, image: "dish-2122959.jpg",
       desc: "Класичний салат: картопля, морква, огірок свіжий, огірок маринований, куряче філе, горошок, зелена цибуля, відварне яйце. Заправляємо домашнім майонезом та подаємо з червоною ікрою." }
   ]},
 
   { id: "mamini", name: "Мамини (вареники, пельмені)", items: [
-    { id: "pelmeni-koliorovi", name: "Дитячі пельмені кольорові", price: 150, photo: "dish-1364591.jpg" },
-    { id: "varen-syr", name: "Вареники з сиром", price: 190, photo: "dish-1364202.jpg",
+    { id: "pelmeni-koliorovi", name: "Дитячі пельмені кольорові", price: 150, image: "dish-1364591.jpg" },
+    { id: "varen-syr", name: "Вареники з сиром", price: 190, image: "dish-1364202.jpg",
       desc: "Ніжні мамині вареники з ароматною сирною начинкою, подаються з вершковим маслом, ніжною сметаною та тертим пармезаном." },
     /* Вага: на знімку позначено «40, 270 г» — тут вказано 270 г, уточніть у закладі. */
-    { id: "varen-bekon", name: "Вареники з картоплею та беконом", price: 190, weight: 270, photo: "" }
+    { id: "varen-bekon", name: "Вареники з картоплею та беконом", price: 190, weight: 270, image: "" }
   ]},
 
   { id: "osnovne", name: "Основне меню", subtitle: "Сніданки All Day", items: [
-    { id: "krok-madam", name: "Крок-мадам з яловичиною", price: 260, weight: 280, photo: "dish-2112981.jpg",
+    { id: "krok-madam", name: "Крок-мадам з яловичиною", price: 260, weight: 280, image: "dish-2112981.jpg",
       desc: "Тости бріош із томленими яловичими щічками, гірчичним айолі, трюфельним соусом, смаженим яйцем та корнішонами.",
       allergens: ["Гірчиця", "Молоко", "Яйця"], tags: ["Алергени"] },
-    { id: "syrnyky-try-moloka", name: "Солодкі сирники «Три молока»", price: 230, weight: 320, photo: "dish-2047150.jpg",
+    { id: "syrnyky-try-moloka", name: "Солодкі сирники «Три молока»", price: 230, weight: 320, image: "dish-2047150.jpg",
       desc: "Запечені у печі, з додаванням соусу «три молока», вершкового крему та горішків.",
       allergens: ["Глютен", "Молоко", "Горіхи", "Яйця"], tags: ["Алергени"] },
-    { id: "syrnyky-soloni", name: "Солоні сирники", price: 200, weight: 250, photo: "dish-2043253.jpg",
+    { id: "syrnyky-soloni", name: "Солоні сирники", price: 200, weight: 250, image: "dish-2043253.jpg",
       desc: "Запікаються з зеленню. Подаються з морквʼяним мусом та сметаною." }
   ]},
 
   { id: "asia", name: "Asia menu", subtitle: "Роли", items: [
-    { id: "roial-rol", name: "Роял-рол з креветкою та вугрем", price: 370, weight: 360, photo: "dish-1364198.jpg",
+    { id: "roial-rol", name: "Роял-рол з креветкою та вугрем", price: 370, weight: 360, image: "dish-1364198.jpg",
       desc: "Креветка, вугор копчений, ікра тобіко, ікра червона, крем-сир, огірок свіжий, авокадо.",
       allergens: ["Молюски", "Риба"], tags: ["Алергени"] },
-    { id: "rol-tokio", name: "Рол Токіо", price: 380, weight: 300,
+    { id: "rol-tokio", name: "Рол Токіо", price: 380, weight: 300, image: "",
       desc: "Вибух морепродуктів без рису: ніжний вершковий сир, креветка…",
       tags: ["Алергени"], badge: "Щось новеньке" },
-    { id: "rol-losos", name: "Рол з лососем та креветкою", price: 330, weight: 380,
-      desc: "Лосось, креветка…" }
+    { id: "rol-losos", name: "Рол з лососем та креветкою", price: 330, weight: 380, image: "",
+      desc: "Лосось, креветка…", allergens: ["Риба", "Молюски"] }
   ]}
 
   /* Порожні розділи з кабінету — додайте позиції та розкоментуйте:
@@ -739,7 +870,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c =>
   ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
 const byId = new Map();
-MENU.forEach(cat => cat.items.forEach(it => { it.cat = cat; byId.set(it.id, it); }));
+menuData.forEach(cat => cat.items.forEach(it => { it.cat = cat; byId.set(it.id, it); }));
 
 let favs = new Set();
 try { favs = new Set(JSON.parse(localStorage.getItem("lf-favs") || "[]")); } catch (e) {}
@@ -755,17 +886,18 @@ const modalPhoto = document.getElementById("modal-photo");
 const modalImg = document.getElementById("modal-img");
 let lastFocus = null;
 
-function openDish(id, trigger) {
+function openDish(id) {
   const it = byId.get(id);
   if (!it) return;
-  lastFocus = trigger || document.activeElement;
 
-  if (it.photo) {
+  lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+  if (it.image) {
     modalPhoto.classList.remove("is-empty");
     modalImg.hidden = false;
     modalImg.alt = it.name;
     modalImg.onerror = () => { modalImg.hidden = true; modalPhoto.classList.add("is-empty"); };
-    modalImg.src = it.photo;
+    modalImg.src = it.image;
   } else {
     modalImg.onerror = null;
     modalImg.hidden = true;
@@ -786,7 +918,7 @@ function openDish(id, trigger) {
   const algList = document.getElementById("modal-allergens-list");
   if (it.allergens && it.allergens.length) {
     alg.hidden = false;
-    algList.innerHTML = it.allergens.map(a => `<span class="pill pill--warn">⚠ ${esc(a)}</span>`).join(" ");
+    algList.innerHTML = it.allergens.map(a => '<span class="pill pill--warn">⚠ ' + esc(a) + '</span>').join(" ");
   } else {
     alg.hidden = true;
     algList.innerHTML = "";
@@ -803,7 +935,9 @@ function closeDish() {
   modal.hidden = true;
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
-  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  if (lastFocus && typeof lastFocus.focus === "function") {
+    try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+  }
 }
 
 modal.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeDish));
@@ -812,7 +946,7 @@ document.addEventListener("keydown", e => {
   if (modal.hidden) return;
   if (e.key === "Escape") { closeDish(); return; }
   if (e.key === "Tab") {
-    const f = [...modal.querySelectorAll('button, a[href]')].filter(el => !el.hidden && el.offsetParent !== null);
+    const f = [...modal.querySelectorAll("button, a[href]")].filter(el => !el.hidden && el.offsetParent !== null);
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -823,15 +957,22 @@ document.addEventListener("keydown", e => {
 /* ---------- меню ---------- */
 function dishCard(it) {
   const fav = favs.has(it.id);
+  const has = !!it.image;
   return '<article class="dish" data-id="' + it.id + '">' +
+    '<div class="dish-thumb' + (has ? '' : ' is-empty') + '">' +
+      (has ? '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async">' : '') +
+      '<span class="thumb-fallback" aria-hidden="true">La<br>Famiglia</span>' +
+    '</div>' +
     '<div class="dish-body">' +
       '<div class="dish-top">' +
-        '<h3 class="dish-name">' + esc(it.name) + '</h3>' +
-        '<div class="dish-price">' + it.price + ' ₴</div>' +
+        '<h3 class="dish-name"><button class="dish-open" type="button">' + esc(it.name) + '</button></h3>' +
+        '<div class="dish-kit">' +
+          '<span class="dish-price">' + it.price + ' ₴</span>' +
+          (it.weight ? '<span class="dish-weight">' + it.weight + ' г</span>' : '') +
+        '</div>' +
       '</div>' +
       (it.desc ? '<p class="dish-desc">' + esc(it.desc) + '</p>' : '') +
       '<div class="dish-meta">' +
-        (it.weight ? '<span>' + it.weight + ' г</span>' : '') +
         (it.tags || []).map(t => '<span class="pill pill--warn">⚠ ' + esc(t) + '</span>').join('') +
         (it.badge ? '<span class="pill pill--new">✨ ' + esc(it.badge) + '</span>' : '') +
       '</div>' +
@@ -857,7 +998,7 @@ function bindFavs(root) {
 
 function renderChips() {
   const el = document.getElementById("chips");
-  const list = [{ id: "all", name: "Усе меню" }].concat(MENU.map(c => ({ id: c.id, name: c.name })));
+  const list = [{ id: "all", name: "Усе меню" }].concat(menuData.map(c => ({ id: c.id, name: c.name })));
   el.innerHTML = list.map(c =>
     '<button class="chip' + (current === c.id ? ' is-active' : '') + '" type="button" data-id="' +
     c.id + '">' + esc(c.name) + '</button>'
@@ -883,8 +1024,8 @@ function renderList(filter) {
       : '<p class="empty">Обране поки порожнє — натискайте ☆ біля страви, щоб зберегти її.</p>';
   } else {
     const cats = filter === "all"
-      ? MENU.filter(c => c.items.length)
-      : MENU.filter(c => c.id === filter);
+      ? menuData.filter(c => c.items.length)
+      : menuData.filter(c => c.id === filter);
 
     html = cats.map(cat =>
       '<div class="menu-group">' +
@@ -896,12 +1037,19 @@ function renderList(filter) {
       '</div>'
     ).join('');
   }
+
   root.innerHTML = html;
   bindFavs(root);
+
+  /* аккуратна заглушка, якщо файл фото не знайшовся */
+  root.querySelectorAll(".dish-thumb img").forEach(img => {
+    img.addEventListener("error", () => img.parentElement.classList.add("is-empty"));
+  });
+
   root.querySelectorAll(".dish").forEach(card => {
     card.addEventListener("click", e => {
       if (e.target.closest(".fav-btn")) return;
-      openDish(card.dataset.id, card);
+      openDish(card.dataset.id);
     });
   });
 }
@@ -914,33 +1062,33 @@ function renderTop() {
     const it = byId.get(t.id);
     if (!it) return "";
     const n = String(i + 1).padStart(2, "0");
-    const has = !!it.photo;
-    return `<button class="plate" type="button" data-id="${it.id}" style="animation-delay:${i * 55}ms"
-        aria-label="${esc(it.name)}, ${it.price} ₴ — відкрити опис">
-      <span class="plate-dish">
-        <span class="plate-photo${has ? "" : " is-empty"}">
-          ${has ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy" decoding="async">` : ""}
-          <span class="plate-empty">La Famiglia</span>
-        </span>
-        <span class="plate-num" aria-hidden="true">${n}</span>
-      </span>
-      <span class="plate-name">${esc(it.name)}</span>
-      <span class="plate-price">${it.price} ₴</span>
-      ${t.note ? `<span class="plate-note">${esc(t.note)}</span>` : ""}
-    </button>`;
+    const has = !!it.image;
+    return '<button class="plate" type="button" data-id="' + it.id + '" style="animation-delay:' + (i * 55) + 'ms" ' +
+        'aria-label="' + esc(it.name) + ', ' + it.price + ' ₴ — відкрити опис">' +
+      '<span class="plate-dish">' +
+        '<span class="plate-photo' + (has ? '' : ' is-empty') + '">' +
+          (has ? '<img src="' + esc(it.image) + '" alt="" decoding="async">' : '') +
+          '<span class="plate-empty">La Famiglia</span>' +
+        '</span>' +
+        '<span class="plate-num" aria-hidden="true">' + n + '</span>' +
+      '</span>' +
+      '<span class="plate-name">' + esc(it.name) + '</span>' +
+      '<span class="plate-price">' + it.price + ' ₴</span>' +
+      (t.note ? '<span class="plate-note">' + esc(t.note) + '</span>' : '') +
+    '</button>';
   }).join("");
 
   root.querySelectorAll(".plate-photo img").forEach(img => {
     img.addEventListener("error", () => img.parentElement.classList.add("is-empty"));
   });
   root.querySelectorAll(".plate").forEach(btn => {
-    btn.addEventListener("click", () => openDish(btn.dataset.id, btn));
+    btn.addEventListener("click", () => openDish(btn.dataset.id));
   });
 }
 
 function renderSideCats() {
   const el = document.getElementById("side-cats");
-  el.innerHTML = MENU.map(c =>
+  el.innerHTML = menuData.map(c =>
     '<li><button type="button" data-id="' + c.id + '">' + esc(c.name) + '</button></li>'
   ).join('');
   el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
